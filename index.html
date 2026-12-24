@@ -55,4 +55,328 @@
             padding: 45px 25px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
             animation: float 4s ease-in-out infinite;
-            transition: opacity
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .tree-icon {
+            font-size: 3.5rem;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.4));
+        }
+
+        .envelope-screen h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ffd166;
+            margin-bottom: 12px;
+        }
+
+        .envelope-screen p {
+            color: #d6dde8;
+            font-size: 1rem;
+            line-height: 1.65;
+            margin-bottom: 28px;
+        }
+
+        .btn-open {
+            background: linear-gradient(135deg, #e63946, #c1121f);
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(230, 57, 70, 0.4);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-open:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(230, 57, 70, 0.6);
+        }
+
+        /* Màn hình 2: Nội dung bức thư */
+        .letter-screen {
+            display: none;
+            background: rgba(255, 252, 247, 0.96);
+            color: #2b2d42;
+            border-radius: 24px;
+            padding: 36px 26px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+            text-align: left;
+            position: relative;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1.5px dashed #e5d8c8;
+            padding-bottom: 16px;
+        }
+
+        .letter-header h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.1rem;
+            color: #c1121f;
+        }
+
+        .letter-header span {
+            font-size: 0.85rem;
+            color: #6c757d;
+            font-weight: 600;
+        }
+
+        .letter-body {
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: #343a40;
+            margin-bottom: 24px;
+        }
+
+        .letter-body p {
+            margin-bottom: 12px;
+        }
+
+        .highlight {
+            color: #c1121f;
+            font-weight: 700;
+        }
+
+        .signature {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #1d3557;
+            margin-top: 10px;
+        }
+
+        /* Phần câu hỏi tương tác */
+        .question-box {
+            background: #f8f1ea;
+            border-radius: 16px;
+            padding: 18px 16px;
+            text-align: center;
+            margin-top: 20px;
+            border: 1px solid #eadbcf;
+        }
+
+        .question-box p {
+            font-weight: 700;
+            color: #1d3557;
+            margin-bottom: 14px;
+            font-size: 0.96rem;
+            line-height: 1.5;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-yes {
+            background: #2a9d8f;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-yes:hover {
+            background: #21867a;
+            transform: scale(1.05);
+        }
+
+        .btn-maybe {
+            background: #e9ecef;
+            color: #495057;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .reply-message {
+            margin-top: 14px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #c1121f;
+            min-height: 24px;
+            line-height: 1.5;
+        }
+
+        .tiny-note {
+            text-align: center;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.55);
+            margin-top: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow"></canvas>
+
+    <div class="container">
+        <!-- Màn hình 1 -->
+        <div class="envelope-screen" id="envelopeScreen">
+            <div class="tree-icon">🎄</div>
+            <h1>Merry Christmas</h1>
+            <p>
+                Lâu rồi không gặp Uyên Nhi.<br>
+                Biết dạo này cậu đang bận ôn thi THPT, nên có một lá thư nhỏ gửi tặng cậu tối nay nè...
+            </p>
+            <button class="btn-open" onclick="openLetter()">Mở thư nhé ✉️</button>
+        </div>
+
+        <!-- Màn hình 2 -->
+        <div class="letter-screen" id="letterScreen">
+            <div class="letter-header">
+                <h2>Gửi Uyên Nhi, Noel 2026</h2>
+                <span>24 • 12 • 2026</span>
+            </div>
+
+            <div class="letter-body">
+                <p>Chào Uyên Nhi,</p>
+                <p>
+                    Không biết dạo này việc ôn thi THPT của cậu thế nào rồi? Chắc là bài vở với đề thi 
+                    dồn dập lắm đúng không. Cũng khá lâu rồi tụi mình chưa có dịp gặp lại hay ngồi 
+                    nói chuyện với nhau một buổi cho thoải mái.
+                </p>
+                <p>
+                    Noel năm nay thấy phố xá lên đèn, tự nhiên lại nhớ tới cậu. Không muốn làm cậu 
+                    phân tâm chuyện học đâu, chỉ là muốn gửi chút ấm áp nhỏ bé để nhắc cậu rằng 
+                    cậu đã cố gắng rất nhiều rồi. Cố lên nha, nhưng nhớ là đừng thức khuya quá 
+                    và ăn uống đầy đủ nữa đấy.
+                </p>
+                <p>
+                    Chúc Uyên Nhi một mùa Giáng sinh thật <span class="highlight">bình yên, nhẹ nhàng</span> 
+                    và luôn giữ được phong độ thật tốt trên chặng đường sắp tới nhé! ✨
+                </p>
+                <div class="signature">— Từ một người vẫn hay nhớ tới cậu</div>
+            </div>
+
+            <div class="question-box">
+                <p>Khi nào ôn thi bớt căng thẳng xíu, cậu cho tớ hẹn một buổi đi cafe thư giãn nhé? ☕</p>
+                <div class="btn-group">
+                    <button class="btn-yes" onclick="sayYes()">Được nha, để tớ xem lịch</button>
+                    <button class="btn-maybe" id="btnMaybe" onclick="sayMaybe()">Đang bận ôn thi...</button>
+                </div>
+                <div class="reply-message" id="replyMessage"></div>
+            </div>
+        </div>
+
+        <div class="tiny-note">Made with a little warmth for Uyên Nhi • Christmas 2026 ❄️</div>
+    </div>
+
+    <script>
+        function openLetter() {
+            const env = document.getElementById('envelopeScreen');
+            const letter = document.getElementById('letterScreen');
+            env.style.opacity = '0';
+            env.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                env.style.display = 'none';
+                letter.style.display = 'block';
+            }, 400);
+        }
+
+        let maybeCount = 0;
+        const maybeTexts = [
+            "Ưu tiên ôn thi trước là đúng rồi! Hôm nào rảnh nhắn tớ nhé, tớ vẫn chờ được mà 😊",
+            "Không vội đâu, coi như đây là phần thưởng nhỏ sau những ngày cày đề nha ☕",
+            "Cần nghỉ mắt hay giải khuây chút thì cứ ới tớ nhé! Chúc cậu học thật tốt ✨"
+        ];
+
+        function sayYes() {
+            const reply = document.getElementById('replyMessage');
+            reply.style.color = '#2a9d8f';
+            reply.innerHTML = "Thật hả? Vậy cứ ôn thi thật tốt rồi hôm nào rảnh nhắn tớ nhé, tớ bao cafe! 🎉☕";
+        }
+
+        function sayMaybe() {
+            const reply = document.getElementById('replyMessage');
+            const btn = document.getElementById('btnMaybe');
+            reply.style.color = '#c1121f';
+            reply.innerHTML = maybeTexts[maybeCount % maybeTexts.length];
+            maybeCount++;
+            if (maybeCount >= 2) {
+                btn.innerText = "Để tớ sắp xếp sau nha";
+            }
+        }
+
+        // Hiệu ứng tuyết rơi mượt bằng Canvas
+        const canvas = document.getElementById('snow');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let flakes = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        for (let i = 0; i < 65; i++) {
+            flakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.8 + 1,
+                speedY: Math.random() * 1.1 + 0.4,
+                speedX: Math.random() * 0.6 - 0.3,
+                opacity: Math.random() * 0.6 + 0.3
+            });
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            for (let f of flakes) {
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                ctx.fill();
+
+                f.y += f.speedY;
+                f.x += f.speedX;
+
+                if (f.y > height) {
+                    f.y = -5;
+                    f.x = Math.random() * width;
+                }
+                if (f.x > width) f.x = 0;
+                if (f.x < 0) f.x = width;
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+    </script>
+</body>
+</html>
