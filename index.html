@@ -103,8 +103,82 @@
             margin: 40px auto 20px;
         }
 
+        /* ====== MÀN HÌNH 0: KHÓA MẬT KHẨU ====== */
+        .lock-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 28px;
+            padding: 44px 28px 38px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), inset 0 0 25px rgba(255, 255, 255, 0.05);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .lock-icon {
+            font-size: 3.4rem;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 14px rgba(255, 209, 102, 0.6));
+        }
+        .lock-card h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.3rem;
+            color: #ffd166;
+            margin-bottom: 12px;
+        }
+        .lock-card p {
+            color: #e2e8f0;
+            font-size: 0.96rem;
+            line-height: 1.65;
+            margin-bottom: 22px;
+        }
+        .pass-input {
+            width: 100%;
+            max-width: 240px;
+            padding: 13px 18px;
+            border-radius: 50px;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 6px;
+            text-align: center;
+            outline: none;
+            margin-bottom: 16px;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+        .pass-input::placeholder {
+            color: rgba(255, 255, 255, 0.45);
+            letter-spacing: 2px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .pass-input:focus {
+            border-color: #ffd166;
+            box-shadow: 0 0 18px rgba(255, 209, 102, 0.35);
+        }
+        .pass-input.shake {
+            animation: shake 0.4s ease;
+            border-color: #ff4d6d;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-6px); }
+        }
+        .lock-error {
+            min-height: 22px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #ff9ebb;
+            margin-top: 12px;
+        }
+
         /* Màn hình 1: Bìa thư */
         .cover-card {
+            display: none;
             background: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -454,21 +528,35 @@
     </button>
 
     <div class="container">
-        <!-- Màn hình 1 -->
+        <!-- Màn hình 0: Nhập mật khẩu -->
+        <div class="lock-card" id="lockCard">
+            <div class="lock-icon">🔒</div>
+            <h2>Bí mật nhỏ cho em</h2>
+            <p>Nhập một ngày quan trọng liên quan đến cả hai<br>(VD 2/9 thì nhập là 0209):</p>
+            <div>
+                <input type="text" id="passInput" class="pass-input" maxlength="4" inputmode="numeric" placeholder="••••" onkeypress="if(event.key==='Enter') checkPass()">
+            </div>
+            <div>
+                <button class="btn-open" onclick="checkPass()">Mở khóa ✨</button>
+            </div>
+            <div class="lock-error" id="lockError"></div>
+        </div>
+
+        <!-- Màn hình 1: Bìa thư -->
         <div class="cover-card" id="coverCard">
             <div class="tree-glow">🎄</div>
             <div><span class="subtitle-tag">SPECIAL CHRISTMAS 2026</span></div>
             <h1>Gửi Uyên Nhi</h1>
             <p>
                 Giữa mùa đông lạnh và những đêm dài ôn thi THPT,<br>
-                có một người vẫn luôn lặng lẽ nhớ về emmm!!!.<br>
+                có một người vẫn luôn lặng lẽ nhớ về emmm!!!<br>
                 Mở lá thư nhỏ này ra nhé...
             </p>
             <button class="btn-open" onclick="openLetter()">Mở thư & nghe nhạc 💌</button>
             <div class="music-hint">🎧 Nên mở loa nhỏ nhỏ để cảm nhận trọn vẹn hơn</div>
         </div>
 
-        <!-- Màn hình 2 -->
+        <!-- Màn hình 2: Lá thư -->
         <div class="letter-card" id="letterCard">
             <div class="letter-top">
                 <div class="hearts">❄️ ✨ ❄️</div>
@@ -485,31 +573,31 @@
                 <div class="gallery-sub">(Chạm vào từng tấm ảnh để xem rõ hơn nha)</div>
 
                 <div class="polaroid-grid">
-                    <div class="polaroid" onclick="openLightbox('anh1.jpg', 'Khoảnh khắc 1 ✨')">
+                    <div class="polaroid" onclick="openLightbox('anh1.jpg', 'Ngại ngại=))))) ✨')">
                         <img src="anh1.jpg" alt="Ảnh 1">
-                        <div class="caption">Ngại ngại=)))))✨</div>
+                        <div class="caption">Ngại ngại=))))) ✨</div>
                     </div>
-                    <div class="polaroid" onclick="openLightbox('anh2.jpg', 'Vẫn luôn dễ thương 🤍')">
+                    <div class="polaroid" onclick="openLightbox('anh2.jpg', 'Những tin nhắn đầu tiên-)) 🤍')">
                         <img src="anh2.jpg" alt="Ảnh 2">
                         <div class="caption">Những tin nhắn đầu tiên-)) 🤍</div>
                     </div>
-                    <div class="polaroid" onclick="openLightbox('anh3.jpg', 'Nhớ những ngày đó ❄️')">
+                    <div class="polaroid" onclick="openLightbox('anh3.jpg', 'Mới nè-)) hôm đấy vui vlll!!! ❄️')">
                         <img src="anh3.jpg" alt="Ảnh 3">
-                        <div class="caption">Mới nè-)) hôm đấy vui vlll!!!❄️</div>
+                        <div class="caption">Mới nè-)) hôm đấy vui vlll!!! ❄️</div>
                     </div>
                     <div class="polaroid" onclick="openLightbox('anh4.jpg', 'Cười nhiều hơn nha 😊')">
                         <img src="anh4.jpg" alt="Ảnh 4">
                         <div class="caption">Cười nhiều hơn nha 😊</div>
                     </div>
-                    <div class="polaroid" onclick="openLightbox('anh5.jpg', 'Mùa đông ấm áp 🎄')">
+                    <div class="polaroid" onclick="openLightbox('anh5.jpg', 'Hẹn gặp sau trường kkk=)) 🎄')">
                         <img src="anh5.jpg" alt="Ảnh 5">
                         <div class="caption">Hẹn gặp sau trường kkk=)) 🎄</div>
                     </div>
-                    <div class="polaroid" onclick="openLightbox('anh6.jpg', 'Ôn thi thật tốt nhé 📖')">
+                    <div class="polaroid" onclick="openLightbox('anh6.jpg', 'Nhìn cái cặp kìa=)))) 📖')">
                         <img src="anh6.jpg" alt="Ảnh 6">
                         <div class="caption">Nhìn cái cặp kìa=)))) 📖</div>
                     </div>
-                    <div class="polaroid featured" onclick="openLightbox('anh7.jpg', 'Chờ ngày gặp lại Uyên Nhi ❤️')">
+                    <div class="polaroid featured" onclick="openLightbox('anh7.jpg', 'Nắng mà cũng ngồi với anh cho được=))) ❤️')">
                         <img src="anh7.jpg" alt="Ảnh 7">
                         <div class="caption">Nắng mà cũng ngồi với anh cho được=))) ❤️</div>
                     </div>
@@ -538,6 +626,32 @@
     </div>
 
     <script>
+        /* ============ KIỂM TRA MẬT KHẨU ============ */
+        function checkPass() {
+            const input = document.getElementById('passInput');
+            const err = document.getElementById('lockError');
+            const val = input.value.trim();
+
+            if (val === '1405') {
+                err.innerText = '';
+                const lockCard = document.getElementById('lockCard');
+                const coverCard = document.getElementById('coverCard');
+                lockCard.style.opacity = '0';
+                lockCard.style.transform = 'scale(0.92)';
+                setTimeout(() => {
+                    lockCard.style.display = 'none';
+                    coverCard.style.display = 'block';
+                }, 400);
+            } else {
+                err.innerText = 'Chưa đúng rồi nè, thử nhớ lại xem nào... 😊';
+                input.classList.remove('shake');
+                void input.offsetWidth;
+                input.classList.add('shake');
+                input.value = '';
+                input.focus();
+            }
+        }
+
         /* ============ NHẠC PIANO GIÁNG SINH (WEB AUDIO API) ============ */
         let audioCtx = null;
         let isPlaying = false;
@@ -608,7 +722,7 @@
 
 Lâu lắm rồi mình chưa được gặp lại nhau. Không biết dạo này cuộc sống của em sao rồi? Có khỏe hong??? Việc ôn thi THPT thế nào rồi? Có NYM chưaa?? Chắc là đi học liên tục làm em mệt lắm đúng honggg?
 
-Noel năm nay, khi phố xá bắt đầu lên đèn và gió lạnh hơn một chút, anh lại thấy nhớ cậu nhiều hơn bình thường. Nhớ những lần nói chuyện trên trời dưới đất cả đêmmm, nhớ cả sự "dịu dàng" của emmm mà chẳng hiểu sao cứ vương vấn mãi.
+Noel năm nay, khi phố xá bắt đầu lên đèn và gió lạnh hơn một chút, anh lại thấy nhớ em nhiều hơn bình thường. Nhớ những lần nói chuyện trên trời dưới đất cả đêmmm, nhớ cả sự "dịu dàng" của emmm mà chẳng hiểu sao cứ vương vấn mãi.
 
 Anh nhớ emmm!! Hôm nay anh muốn gửi một chút ấm áp nhỏ bé này, để nhắc em rằng: em đã rất cố gắng rồi, đừng tự tạo áp lực quá nhiều. Nhớ ngủ đủ giấc, ăn uống đàng hoàng và giữ gìn sức khỏe thật tốt.
 
@@ -675,7 +789,7 @@ Giáng sinh an lành nhé, Uyên Nhiiiiii. Mong mùa đông này sẽ thật d�
             reply.style.color = '#800f2f';
             reply.innerHTML = maybeReplies[maybeCount % maybeReplies.length];
             maybeCount++;
-            if (maybeCount >= 2) btn.innerText = "Để tớ sắp xếp sau nha";
+            if (maybeCount >= 2) btn.innerText = "Để em sắp xếp sau nha";
         }
 
         function spawnHearts(count) {
